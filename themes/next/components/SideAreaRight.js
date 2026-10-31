@@ -9,6 +9,7 @@ import dynamic from 'next/dynamic'
 import Announcement from './Announcement'
 import LatestPostsGroup from './LatestPostsGroup'
 import { siteConfig } from '@/lib/config'
+import { AdSlot } from '@/components/GoogleAdsense'
 const NextRecentComments = dynamic(() => import('./NextRecentComments'))
 
 /**
@@ -31,15 +32,7 @@ const SideAreaRight = (props) => {
 
         {siteConfig('NEXT_RIGHT_AD', null, CONFIG) && <Card className='mb-2'>
             {/* 展示广告  */}
-            <ins
-                className='adsbygoogle'
-                style={{ display: 'block' }}
-                data-adtest='on'
-                data-ad-client='ca-pub-2708419466378217'
-                data-ad-slot='8807314373'
-                data-ad-format='auto'
-                data-full-width-responsive='true'
-            />
+            <AdSlot />
         </Card>}
 
         <div className="sticky top-0 space-y-4 w-full">
