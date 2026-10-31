@@ -1,4 +1,4 @@
-# 全站功能与配置索引（4.10.2）
+# 全站功能与配置索引（4.11.0）
 
 配置源文件：`blog.config.js` 聚合 `conf/*.config.js`。环境变量多为 `NEXT_PUBLIC_<键名>`（服务端专用键无此前缀，见各文件注释）。
 
@@ -13,15 +13,19 @@
 | `APPEARANCE` | `light` / `dark` / `auto` |
 | `APPEARANCE_DARK_TIME` | 自动夜间时段，如 `[18, 6]` |
 | `NEXT_REVALIDATE_SECOND` | ISR 缓存秒数，越大越省 Vercel 额度 |
+| `CACHE_REVALIDATION_TOKEN` | 保护 `/api/cache` 的 Bearer 令牌；升级须知见[最新版本更新日志](../changelog/latest.md#升级须知-请先阅读) |
 | `PSEUDO_STATIC` | URL 以 `.html` 结尾 |
 | `ENABLE_RSS` | RSS 生成 |
+| `RSS_FULL_CONTENT` | RSS 是否包含文章全文；默认 `true`，设为 `false` 时仅返回文章摘要 |
 | `CUSTOM_MENU` | 使用 Menu/SubMenu 导航 |
 | `CAN_COPY` | 是否允许复制正文；文章可用 `CAN_COPY` 或 `ext.CAN_COPY` 单独覆盖 |
 | `GREETING_WORDS` | 欢迎语打字（部分主题） |
 | `LAYOUT_SIDEBAR_REVERSE` | 侧栏左右反转（hexo/next 等） |
 | `PWA_ENABLE` | 开启 Android Chrome PWA 安装入口 |
 | `PWA_THEME_COLOR` | 配置 PWA 安装入口启用后的主题色 |
-| `PWA_NAME` / `PWA_SHORT_NAME` / `PWA_ICON` | 备用覆盖 PWA 安装名称和图标；默认读取站点信息 |
+| `PWA_NAME` / `PWA_SHORT_NAME` / `PWA_ICON` | PWA 名称和页面图标（apple-touch-icon）；`PWA_ICON` 不控制 manifest 安装图标 |
+| `PWA_ICON_192` / `PWA_ICON_512` | 可选覆盖 manifest 192×192 / 512×512 普通图标；须提供真实尺寸资源 |
+| `PWA_ICON_192_MASKABLE` / `PWA_ICON_512_MASKABLE` | 可选覆盖 manifest maskable 图标；资源应留有安全边距 |
 | `UUID_REDIRECT` | UUID 重定向到 slug |
 | `CUSTOM_EXTERNAL_JS` / `CSS` | 外链脚本样式 |
 | `BEI_AN` / `BEI_AN_GONGAN` | 备案号 |
@@ -42,6 +46,10 @@
 | `ARTICLE_EXPIRATION_*` | 文章过期提示（HEO 等主题） |
 | `TAG_SORT_BY_COUNT` | 标签按文章数排序 |
 | `INNER_PAGE_URL_PARENT_PATH` / `NEXT_PUBLIC_INNER_PAGE_URL_PARENT_PATH` | 未收录内嵌子页面 URL 跟随父级文章路径（4.10.10+） |
+
+## Notion OAuth 授权
+
+从本站 `/api/auth/notion` 发起授权。旧的直接携带 code 访问回调方式已不再接受，配置与兼容说明见[Notion OAuth 授权入口](../../developer/NOTION_OAUTH.zh-CN.md)。
 
 ## Notion（conf/notion.config.js）
 
@@ -182,11 +190,13 @@
 
 `CONTACT_EMAIL`、`CONTACT_GITHUB`、`CONTACT_TWITTER` 等配置用于在主题的个人资料区或侧栏显示站长联系方式。
 
-| 配置键 | 环境变量 | 说明                                                                |
-| --- | --- |-------------------------------------------------------------------|
+| 配置键 | 环境变量 | 说明 |
+| --- | --- | --- |
 | `CONTACT_ORCID` | `NEXT_PUBLIC_CONTACT_ORCID` | ORCID 主页完整 URL，例如 `https://orcid.org/1234-1234-1234-1234`。留空时不显示。 |
+| `CONTACT_CSDN` | `NEXT_PUBLIC_CONTACT_CSDN` | CSDN 主页完整 URL，例如 `https://blog.csdn.net/username`。留空时不显示。 |
+| `CONTACT_JUEJIN` | `NEXT_PUBLIC_CONTACT_JUEJIN` | 稀土掘金主页完整 URL，例如 `https://juejin.cn/user/1234567890`。留空时不显示。 |
 
-支持读取 Notion Config 中的同名键 `CONTACT_ORCID`，配置优先级为 Notion Config、环境变量、本地配置文件。
+支持读取 Notion Config 中的同名键，配置优先级为 Notion Config、环境变量、本地配置文件。
 
 ## 右键菜单（conf/right-click-menu.js）
 
