@@ -257,7 +257,7 @@ export default function PlaybookSlugPage({ lesson, allLessons }) {
 
 export function getStaticPaths() {
   const siteMode = String(process.env.NEXT_PUBLIC_SITE_MODE || '').toLowerCase()
-  if (siteMode && siteMode !== 'seo') {
+  if (siteMode !== 'seo') {
     return {
       paths: [],
       fallback: false
